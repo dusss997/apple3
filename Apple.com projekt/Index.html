@@ -1,0 +1,2693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Inspired Demo</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 65px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: #fff;
+    color: #1d1d1f;
+}
+
+section, .product-card {
+    scroll-margin-top: 65px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+    padding: 0 20px;
+    background: rgba(22,22,23,.94);
+    backdrop-filter: blur(18px);
+}
+
+.navbar a {
+    position: relative;
+    color: #d6d6d6;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.navbar a:hover {
+    color: white;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: white;
+    transform: translateX(-50%);
+    transition: .3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.apple-logo {
+    width: 18px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.nav-icon {
+    width: 17px;
+    height: 17px;
+    stroke: #d6d6d6;
+    stroke-width: 1.7;
+    fill: none;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border: 1px solid #0071e3;
+    border-radius: 30px;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,113,227,.18);
+}
+
+.btn-blue {
+    background: #0071e3;
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #0071e3;
+}
+
+.btn-outline:hover {
+    background: #0071e3;
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 690px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 65px 20px 30px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 10px solid white;
+}
+
+.hero h1 {
+    font-size: clamp(38px,5vw,58px);
+    letter-spacing: -.035em;
+}
+
+.hero h2 {
+    font-size: clamp(21px,2.6vw,30px);
+    font-weight: 400;
+    margin-top: 8px;
+}
+
+.hero p {
+    color: #86868b;
+    font-size: 19px;
+    margin-top: 12px;
+}
+
+.dark-hero {
+    background-color: black;
+    color: white;
+}
+
+.macbook-pro {
+    margin-top: 48px;
+    background-image: url("mackbook-pro.jpg");
+}
+
+.macbook-pro h2 {
+    background: linear-gradient(
+        90deg,#ffd60a,#64d2ff,#0a84ff,#bf5af2
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.macbook-m6 {
+    background-image:
+    url("hero_macbook_pro_m6_preorder__djr4reqm3ziq_large_2x.jpg");
+}
+
+.iphone-duo {
+    min-height: 790px;
+    background: white;
+}
+
+.iphone-duo h1 {
+    font-size: clamp(48px,6vw,70px);
+}
+
+.iphone-picture {
+    width: min(850px,94%);
+    max-height: 520px;
+    object-fit: contain;
+    margin-top: 35px;
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    padding: 12px;
+    background: white;
+}
+
+.product-card {
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 50px 20px 20px;
+    background: #f5f5f7;
+}
+
+.product-card h2 {
+    font-size: clamp(32px,3vw,43px);
+    font-weight: 600;
+    letter-spacing: -.035em;
+}
+
+.product-card h3 {
+    font-size: clamp(18px,2vw,24px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 10px;
+}
+
+.product-card p {
+    color: #6e6e73;
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+.black-card {
+    background: black;
+    color: white;
+}
+
+.white-card {
+    background: white;
+}
+
+.product-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.product-title img {
+    width: 30px;
+    height: 35px;
+    object-fit: contain;
+}
+
+/* PRODUCT IMAGES */
+
+.image-area {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 25px 0;
+}
+
+.image-area img {
+    max-width: 85%;
+    max-height: 330px;
+    object-fit: contain;
+    transition: transform .6s;
+}
+
+.image-area img:hover {
+    transform: scale(1.05);
+}
+
+.imac-image {
+    width: 390px;
+}
+
+.iphone18-image {
+    width: 310px;
+}
+
+.ipad-image {
+    width: 450px;
+}
+
+.watch-image {
+    width: 340px;
+}
+
+.card-image {
+    width: 360px;
+}
+
+#ipad {
+    background: #fbfbfb;
+}
+
+#card {
+    background: #fafafa;
+}
+
+.rainbow-text {
+    background: linear-gradient(
+        90deg,#34c759,#ffd60a,#ff9f0a,
+        #ff453a,#bf5af2,#0a84ff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* WATCH 360 */
+
+.watch-360 {
+    position: relative;
+    perspective: 1100px;
+    isolation: isolate;
+}
+
+.watch-360::before {
+    content: "";
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #007aff,#a855f7,#ff2d55,
+        #ff9500,#30d158,#007aff
+    );
+    filter: blur(55px);
+    opacity: .40;
+    animation: watchColors 6s linear infinite;
+    z-index: -1;
+}
+
+.watch-360 .watch-image {
+    position: relative;
+    z-index: 1;
+    transform-style: preserve-3d;
+    animation: watchRotate360 8s linear infinite;
+}
+
+.watch-360 .watch-image:hover {
+    animation-play-state: paused;
+}
+
+@keyframes watchRotate360 {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+@keyframes watchColors {
+    from {
+        transform: rotate(0deg);
+        filter: blur(55px) hue-rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+        filter: blur(55px) hue-rotate(360deg);
+    }
+}
+
+/* UPGRADE */
+
+#upgrade .upgrade-animation {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 350px;
+    margin: 25px auto 0;
+    overflow: hidden;
+}
+
+#upgrade .upgrade-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateY(22px) scale(.9);
+    transition: opacity .65s, transform .85s;
+}
+
+#upgrade .upgrade-slide.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(55px) scale(.97);
+    transition: opacity .85s, transform .85s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ENTERTAINMENT */
+
+.entertainment {
+    padding: 35px 0 20px;
+    overflow: hidden;
+}
+
+.entertainment h2 {
+    text-align: center;
+    font-size: clamp(30px,4vw,45px);
+    margin-bottom: 25px;
+}
+
+.entertainment-main {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 8px;
+}
+
+.entertainment-card {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    background: black;
+}
+
+.entertainment-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.entertainment-info {
+    position: absolute;
+    bottom: 20px;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 14px;
+    text-shadow: 0 1px 5px black;
+}
+
+.stream-button {
+    border: 0;
+    background: white;
+    color: black;
+    border-radius: 30px;
+    padding: 11px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.entertainment-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.small-entertainment-card {
+    min-width: 290px;
+    height: 190px;
+}
+
+.small-entertainment-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* SHOPPING BAG */
+
+#demoBag {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #f5f5f7;
+    overflow-y: auto;
+    color: #1d1d1f;
+}
+
+#demoBag[hidden] {
+    display: none;
+}
+
+.db-wrap {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 24px;
+}
+
+.db-wrap h1 {
+    font-size: clamp(32px,5vw,48px);
+    letter-spacing: -1.5px;
+    margin: 24px 0;
+}
+
+.db-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    margin: 20px 0;
+}
+
+.db-item img {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+}
+
+.db-info {
+    flex: 1;
+}
+
+.db-info h2 {
+    margin-bottom: 15px;
+}
+
+.db-info label {
+    display: block;
+    margin: 12px 0;
+}
+
+.db-info select,
+#dbPayment {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d2d2d7;
+    border-radius: 12px;
+    background: white;
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.db-btn {
+    border: 0;
+    border-radius: 30px;
+    background: #0071e3;
+    color: white;
+    padding: 14px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px 4px;
+}
+
+.db-btn:hover {
+    background: #0077ed;
+}
+
+.db-remove {
+    border: 0;
+    background: none;
+    color: #0071e3;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 10px 0;
+}
+
+.db-total {
+    background: white;
+    padding: 28px;
+    border-radius: 24px;
+    text-align: right;
+    line-height: 2;
+}
+
+.db-note {
+    text-align: center;
+    background: #e8e8ed;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.db-success {
+    text-align: center;
+    background: white;
+    padding: 50px 20px;
+    border-radius: 24px;
+}
+
+.db-check {
+    background: #34c759;
+    color: white;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    margin: auto;
+    animation: pop .5s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* SEARCH */
+
+.search-input {
+    width: 100%;
+    padding: 20px;
+    border: 1px solid #d2d2d7;
+    border-radius: 18px;
+    background: white;
+    font-size: 22px;
+    margin-bottom: 30px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #0071e3;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+}
+
+.search-card {
+    background: white;
+    padding: 25px;
+    border-radius: 24px;
+    text-align: center;
+}
+
+.search-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin: 20px 0;
+}
+
+/* SUPPORT */
+
+.support-section {
+    text-align: center;
+    background: #f5f5f7;
+    padding: 70px 20px;
+}
+
+.support-section h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.support-section p {
+    font-size: 20px;
+    color: #6e6e73;
+}
+
+/* FOOTER */
+
+footer {
+    background: #f5f5f7;
+    color: #6e6e73;
+    padding: 35px 8%;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.demo-label {
+    position: fixed;
+    bottom: 8px;
+    left: 8px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    color: #333;
+    padding: 6px 10px;
+    font-size: 11px;
+    z-index: 1001;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .navbar {
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 23px;
+    }
+
+    .hero {
+        min-height: 580px;
+    }
+
+    .product-card {
+        min-height: 560px;
+    }
+}
+
+@media(max-width:700px) {
+
+    .navbar {
+        height: 44px;
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding-top: 60px;
+    }
+
+    .iphone-duo {
+        min-height: 630px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        padding: 6px 0;
+    }
+
+    .product-card {
+        min-height: 550px;
+    }
+
+    .image-area img {
+        max-height: 290px;
+    }
+
+    #upgrade .upgrade-animation {
+        height: 280px;
+    }
+
+    .entertainment-main {
+        grid-template-columns: 1fr;
+    }
+
+    .entertainment-card {
+        height: 350px;
+    }
+
+    .small-entertainment-card {
+        min-width: 250px;
+        height: 160px;
+    }
+
+    .db-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .db-item img {
+        align-self: center;
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .watch-360 .watch-image,
+    .watch-360::before {
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="demo-label">
+    Unofficial Educational Demo
+</div>
+
+<!-- NAVBAR -->
+
+<header>
+
+<nav class="navbar">
+
+<a href="#top" aria-label="Apple Home">
+
+    <img
+        src="new-Apple-logo-white-png-large-size (1).png"
+        alt="Apple"
+        class="apple-logo">
+
+</a>
+
+<a href="#" onclick="DB.search();return false;">Store</a>
+
+<a href="#mac" class="nav-link">Mac</a>
+
+<a href="#ipad" class="nav-link">iPad</a>
+
+<a href="#iphone" class="nav-link">iPhone</a>
+
+<a href="#watch" class="nav-link">Watch</a>
+
+<a href="#vision" class="nav-link">Vision</a>
+
+<a href="#airpods" class="nav-link">AirPods</a>
+
+<a href="#upgrade" class="nav-link">Upgrade</a>
+
+<a href="#card" class="nav-link">Card</a>
+
+<a href="#entertainment" class="nav-link">
+    Entertainment
+</a>
+
+<a href="#support" class="nav-link">Support</a>
+
+<a href="#" aria-label="Search"
+    onclick="DB.search();return false;">
+
+    <svg class="nav-icon" viewBox="0 0 24 24">
+
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+
+        <path d="M15.5 15.5L21 21"/>
+
+    </svg>
+
+</a>
+
+<a href="#" aria-label="Shopping bag"
+    onclick="DB.bag();return false;">
+
+    <svg class="nav-icon" viewBox="0 0 24 24">
+
+        <path d="M4 8h16l-1 13H5L4 8Z"/>
+
+        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+
+    </svg>
+
+    <span id="bagCount">0</span>
+
+</a>
+
+</nav>
+
+</header>
+
+<main id="top">
+
+<!-- MACBOOK PRO -->
+
+<section class="hero dark-hero macbook-pro" id="mac">
+
+    <h1>MacBook Pro</h1>
+
+    <h2>PROLED XDR Display</h2>
+
+    <p>Available starting 11.6</p>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(0)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(0)">
+            Pre-order
+        </button>
+
+    </div>
+
+</section>
+
+<!-- MACBOOK M6 -->
+
+<section class="hero dark-hero macbook-m6">
+
+    <h1>MacBook Pro</h1>
+
+    <h2>14-inch model now with M6.</h2>
+
+    <p>Available starting 11.6</p>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(1)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(1)">
+            Shop
+        </button>
+
+    </div>
+
+</section>
+
+<!-- IPHONE DUO -->
+
+<section class="hero iphone-duo" id="iphone">
+
+    <h1>iPhone Duo</h1>
+
+    <h2>Hello, hello.</h2>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(2)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(2)">
+            Buy
+        </button>
+
+    </div>
+
+    <img
+        src="Apple-iPhone-Duo-opening-iPhone-Duo-260909-lp.jpg.og.jpg"
+        alt="iPhone Duo"
+        class="iphone-picture">
+
+</section>
+
+<!-- IMAC + IPHONE 18 PRO -->
+
+<section class="product-grid">
+
+<div class="product-card white-card reveal" id="imac">
+
+    <h2>iMac</h2>
+
+    <h3>
+        A<span class="rainbow-text">IIII</span> that.
+        <br>
+        And a brand-new chip.
+    </h3>
+
+    <p>Available starting 11.6</p>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(4)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(4)">
+            Pre-order
+        </button>
+
+    </div>
+
+    <div class="image-area">
+
+        <img src="images (1).jpg"
+            alt="iMac"
+            class="imac-image">
+
+    </div>
+
+</div>
+
+<div class="product-card black-card reveal" id="iphone18">
+
+    <h2>iPhone 18 Pro</h2>
+
+    <h3>Pro further.</h3>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(3)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(3)">
+            Buy
+        </button>
+
+    </div>
+
+    <div class="image-area">
+
+        <img
+            src="Screenshot 2026-11-01 192416.png"
+            alt="iPhone 18 Pro"
+            class="iphone18-image">
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- IPAD + WATCH -->
+
+<section class="product-grid">
+
+<div class="product-card reveal" id="ipad">
+
+    <h2>iPad Pro</h2>
+
+    <h3>Unbelievably thin. Incredibly powerful.</h3>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(5)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(5)">
+            Buy
+        </button>
+
+    </div>
+
+    <div class="image-area">
+
+        <img
+            src="ipad-pro-finish-unselect-gallery-1-202405_FMT_WHH.jpg"
+            data-image-base="ipad-pro-finish-unselect-gallery-1-202405_FMT_WHH"
+            alt="iPad Pro"
+            class="ipad-image">
+
+    </div>
+
+</div>
+
+<div class="product-card black-card reveal" id="watch">
+
+    <h2 class="product-title">
+
+        <img
+            src="new-Apple-logo-white-png-large-size (1).png"
+            alt="">
+
+        WATCH SERIES 9
+
+    </h2>
+
+    <h3>Smarter. Brighter. Mightier.</h3>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(6)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(6)">
+            Buy
+        </button>
+
+    </div>
+
+    <div class="image-area watch-360">
+
+        <img
+            src="apple-watch-series-9.jpg"
+            data-image-base="apple-watch-series-9"
+            alt="Apple Watch Series 9"
+            class="watch-image">
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- VISION + AIRPODS -->
+
+<section class="product-grid">
+
+<div class="product-card white-card reveal" id="vision">
+
+    <h2>Vision Pro</h2>
+
+    <h3>Welcome to spatial computing.</h3>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(7)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(7)">
+            Buy
+        </button>
+
+    </div>
+
+    <div class="image-area">
+
+        <img src="vision-pro.jpg" alt="Vision Pro">
+
+    </div>
+
+</div>
+
+<div class="product-card reveal" id="airpods">
+
+    <h2>AirPods Pro</h2>
+
+    <h3>Sound like never before.</h3>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.learn(8)">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.add(8)">
+            Buy
+        </button>
+
+    </div>
+
+    <div class="image-area">
+
+        <img src="airpods-pro.jpg" alt="AirPods Pro">
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- UPGRADE + CARD -->
+
+<section class="product-grid">
+
+<div class="product-card reveal" id="upgrade">
+
+    <h2 class="product-title">
+
+        <img
+            src="Gallery/6bed123accf95b38fb97e32f39df4c2e (1).jpg"
+            alt="">
+
+        Upgrade
+
+    </h2>
+
+    <h3>Love it. Lease it. Upgrade it.</h3>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.search()">
+            Learn more
+        </button>
+
+    </div>
+
+    <div class="upgrade-animation" id="upgradeAnimation">
+
+        <img
+            src="iphone-18-pro-max-witb-silver-202609_FMT_WHH.jpg"
+            class="upgrade-slide active"
+            alt="iPhone 18 Pro Max">
+
+        <img
+            src="ipad-pro-finish-unselect-gallery-1-202405_FMT_WHH.jpg"
+            data-image-base="ipad-pro-finish-unselect-gallery-1-202405_FMT_WHH"
+            class="upgrade-slide"
+            alt="iPad Pro">
+
+        <img
+            src="macbook-neo-witb-silver-202603_FMT_WHH.jpg"
+            class="upgrade-slide"
+            alt="MacBook Neo">
+
+        <img
+            src="apple-watch-series-9.jpg"
+            data-image-base="apple-watch-series-9"
+            class="upgrade-slide"
+            alt="Apple Watch Series 9">
+
+    </div>
+
+</div>
+
+<div class="product-card reveal" id="card">
+
+    <h2 class="product-title">
+
+        <img
+            src="Gallery/6bed123accf95b38fb97e32f39df4c2e (1).jpg"
+            alt="">
+
+        Card
+
+    </h2>
+
+    <h3>
+        Get up to 3% Daily Cash back
+        <br>
+        with every purchase.
+    </h3>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.card()">
+            Learn more
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.card()">
+            Apply now
+        </button>
+
+    </div>
+
+    <div class="image-area">
+
+        <img
+            src="yyAea6ck4FmeHKWimCk2SN-960-80.jpg"
+            alt="Apple Card"
+            class="card-image">
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ENTERTAINMENT -->
+
+<section class="entertainment reveal" id="entertainment">
+
+    <h2>Endless entertainment.</h2>
+
+    <div class="entertainment-main">
+
+        <div class="entertainment-card">
+
+            <img src="bad monkey.jpg" alt="Bad Monkey">
+
+        </div>
+
+        <div class="entertainment-card">
+
+            <img src="stick.jpg" alt="Stick">
+
+            <div class="entertainment-info">
+
+                <button class="stream-button"
+                    onclick="DB.entertainment()">
+                    Stream now
+                </button>
+
+                <p>
+                    <strong>Crime</strong> ·
+                    The only way to save a villain's missing
+                    victim is to get close enough to risk
+                    becoming one.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="entertainment-card">
+
+            <img src="F1.jpg" alt="F1">
+
+        </div>
+
+    </div>
+
+    <div class="entertainment-row">
+
+        <div class="small-entertainment-card">
+            <img src="kym.jpg" alt="Entertainment">
+        </div>
+
+        <div class="small-entertainment-card">
+            <img src="power.jpg" alt="Entertainment">
+        </div>
+
+        <div class="small-entertainment-card">
+            <img src="nfl.webp" alt="Entertainment">
+        </div>
+
+        <div class="small-entertainment-card">
+            <img src="man.jpg" alt="Entertainment">
+        </div>
+
+        <div class="small-entertainment-card">
+            <img src="fc.jpg" alt="Entertainment">
+        </div>
+
+        <div class="small-entertainment-card">
+            <img src="nike.jpg" alt="Entertainment">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section class="support-section" id="support">
+
+    <h2>Support.</h2>
+
+    <p>We're here to help.</p>
+
+    <div class="buttons">
+
+        <button class="btn btn-blue"
+            onclick="DB.support()">
+            Get Support
+        </button>
+
+        <button class="btn btn-outline"
+            onclick="DB.orders()">
+            Your Orders
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p>
+        Apple-inspired educational website.
+        This is an independent demonstration project.
+        All prices and payments are simulated.
+    </p>
+
+</footer>
+
+<!-- SHOPPING BAG PAGE -->
+
+<div id="demoBag" hidden>
+
+    <div class="db-note">
+        Unofficial Educational Demo — No Real Payments
+    </div>
+
+    <div class="db-wrap">
+
+        <button class="db-btn"
+            onclick="DB.close()">
+            ← Back to Home
+        </button>
+
+        <button class="db-btn"
+            onclick="DB.search()">
+            Store
+        </button>
+
+        <button class="db-btn"
+            onclick="DB.bag()">
+            Shopping Bag
+        </button>
+
+        <div id="dbContent"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* IMAGE FORMAT DETECTION */
+
+const imageExtensions = [
+    ".avif",
+    ".webp",
+    ".png",
+    ".jpeg",
+    ".jpg"
+];
+
+document.querySelectorAll("[data-image-base]")
+.forEach(img => {
+
+    const baseName = img.dataset.imageBase;
+
+    let extensionIndex = 0;
+
+    function tryNextImage() {
+
+        if(extensionIndex >= imageExtensions.length) {
+            return;
+        }
+
+        img.src =
+            baseName + imageExtensions[extensionIndex];
+
+        extensionIndex++;
+    }
+
+    img.addEventListener("error",tryNextImage);
+
+});
+
+/* SCROLL REVEAL */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                revealObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+
+    {threshold:0.12}
+
+);
+
+revealElements.forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+/* UPGRADE SLIDESHOW */
+
+const upgradeSlides =
+    document.querySelectorAll("#upgrade .upgrade-slide");
+
+let currentUpgradeSlide = 0;
+
+if(upgradeSlides.length > 1) {
+
+    setInterval(() => {
+
+        upgradeSlides[currentUpgradeSlide]
+            .classList.remove("active");
+
+        currentUpgradeSlide =
+            (currentUpgradeSlide + 1)
+            % upgradeSlides.length;
+
+        upgradeSlides[currentUpgradeSlide]
+            .classList.add("active");
+
+    },2000);
+
+}
+
+/* SHOPPING SYSTEM */
+
+const DB = (() => {
+
+const products = [
+
+{
+    name:"MacBook Pro",
+    category:"Mac",
+    price:1599,
+    image:"mackbook-pro.jpg",
+    colors:["Silver","Space Black"],
+    options:["512GB","1TB","2TB"],
+    extras:[0,200,600]
+},
+
+{
+    name:"MacBook Pro M6",
+    category:"Mac",
+    price:1999,
+    image:"hero_macbook_pro_m6_preorder__djr4reqm3ziq_large_2x.jpg",
+    colors:["Silver","Space Black"],
+    options:["512GB","1TB","2TB"],
+    extras:[0,200,600]
+},
+
+{
+    name:"iPhone Duo",
+    category:"iPhone",
+    price:999,
+    image:"Apple-iPhone-Duo-opening-iPhone-Duo-260909-lp.jpg.og.jpg",
+    colors:["Silver","Black","Blue"],
+    options:["256GB","512GB","1TB"],
+    extras:[0,200,400]
+},
+
+{
+    name:"iPhone 18 Pro",
+    category:"iPhone",
+    price:1099,
+    image:"Screenshot 2026-11-01 192416.png",
+    colors:["Silver","Orange","Blue","Black"],
+    options:["256GB","512GB","1TB"],
+    extras:[0,200,400]
+},
+
+{
+    name:"iMac",
+    category:"Mac",
+    price:1299,
+    image:"images (1).jpg",
+    colors:["Blue","Silver","Pink","Green"],
+    options:["256GB","512GB","1TB"],
+    extras:[0,200,400]
+},
+
+{
+    name:"iPad Pro",
+    category:"iPad",
+    price:999,
+    image:"ipad-pro-finish-unselect-gallery-1-202405_FMT_WHH.jpg",
+    colors:["Silver","Space Black"],
+    options:["256GB","512GB","1TB","2TB"],
+    extras:[0,200,400,800]
+},
+
+{
+    name:"Apple Watch Series 9",
+    category:"Watch",
+    price:399,
+    image:"apple-watch-series-9.jpg",
+    colors:["Midnight","Silver","Pink"],
+    options:["41mm","45mm"],
+    extras:[0,30]
+},
+
+{
+    name:"Vision Pro",
+    category:"Vision",
+    price:3499,
+    image:"vision-pro.jpg",
+    colors:["Silver"],
+    options:["256GB","512GB","1TB"],
+    extras:[0,200,400]
+},
+
+{
+    name:"AirPods Pro",
+    category:"AirPods",
+    price:249,
+    image:"airpods-pro.jpg",
+    colors:["White"],
+    options:["Standard"],
+    extras:[0]
+},
+
+{
+    name:"AirPods Max",
+    category:"AirPods",
+    price:549,
+    image:"airpods-max.jpg",
+    colors:["Blue","Midnight","Purple","Orange"],
+    options:["USB-C"],
+    extras:[0]
+},
+
+{
+    name:"AirPods 4",
+    category:"AirPods",
+    price:129,
+    image:"airpods-4.jpg",
+    colors:["White"],
+    options:["Standard","Noise Cancellation"],
+    extras:[0,50]
+},
+
+{
+    name:"MacBook Neo",
+    category:"Mac",
+    price:899,
+    image:"macbook-neo-witb-silver-202603_FMT_WHH.jpg",
+    colors:["Silver","Blue"],
+    options:["256GB","512GB"],
+    extras:[0,200]
+},
+
+{
+    name:"iPhone 18 Pro Max",
+    category:"iPhone",
+    price:1199,
+    image:"iphone-18-pro-max-witb-silver-202609_FMT_WHH.jpg",
+    colors:["Silver","Black"],
+    options:["256GB","512GB","1TB"],
+    extras:[0,200,400]
+}
+
+];
+
+const page = document.getElementById("demoBag");
+
+const content = document.getElementById("dbContent");
+
+function read(key) {
+
+    try {
+
+        const data = JSON.parse(localStorage.getItem(key));
+
+        return Array.isArray(data) ? data : [];
+
+    } catch {
+
+        return [];
+
+    }
+
+}
+
+let cart = read("dbCart").filter(x =>
+
+    products[x.id] &&
+    Number.isInteger(x.q) &&
+    x.q > 0 &&
+    x.q <= 99 &&
+    products[x.id].colors[x.c] &&
+    products[x.id].options[x.o]
+
+);
+
+let orderHistory = read("dbOrders");
+
+function money(value) {
+
+    return value.toLocaleString("en-US",{
+
+        style:"currency",
+
+        currency:"USD"
+
+    });
+
+}
+
+function safe(value) {
+
+    const el = document.createElement("span");
+
+    el.textContent = String(value);
+
+    return el.innerHTML.replace(/"/g,"&quot;");
+
+}
+
+function price(item) {
+
+    const p = products[item.id];
+
+    return p.price + p.extras[item.o];
+
+}
+
+function total() {
+
+    return cart.reduce(
+
+        (sum,item) => sum + price(item)*item.q,
+
+        0
+
+    );
+
+}
+
+function save() {
+
+    try {
+
+        localStorage.setItem(
+            "dbCart",
+            JSON.stringify(cart)
+        );
+
+        localStorage.setItem(
+            "dbOrders",
+            JSON.stringify(orderHistory)
+        );
+
+    } catch {}
+
+    document.getElementById("bagCount").textContent =
+
+        cart.reduce((sum,item) => sum+item.q,0);
+
+}
+
+function show(html) {
+
+    page.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    content.innerHTML = html;
+
+    page.scrollTop = 0;
+
+}
+
+function close() {
+
+    page.hidden = true;
+
+    document.body.style.overflow = "";
+
+}
+
+/* ADD PRODUCT DIRECTLY TO BAG */
+
+function add(id) {
+
+    if(!products[id]) return;
+
+    const existing = cart.find(item =>
+
+        item.id === id &&
+        item.c === 0 &&
+        item.o === 0
+
+    );
+
+    if(existing) {
+
+        existing.q = Math.min(99,existing.q+1);
+
+    } else {
+
+        cart.push({
+
+            id:id,
+
+            c:0,
+
+            o:0,
+
+            q:1
+
+        });
+
+    }
+
+    save();
+
+    bag();
+
+}
+
+/* OPTIONS */
+
+function opts(array,value) {
+
+    return array.map((text,index) => `
+
+        <option value="${index}"
+            ${index === value ? "selected" : ""}>
+
+            ${text}
+
+        </option>
+
+    `).join("");
+
+}
+
+/* SHOPPING BAG */
+
+function bag() {
+
+    if(!cart.length) {
+
+        show(`
+
+            <h1>Your Bag is empty.</h1>
+
+            <button class="db-btn"
+                onclick="DB.search()">
+                Continue Shopping
+            </button>
+
+        `);
+
+        return;
+    }
+
+    show(`
+
+        <h1>Review your bag.</h1>
+
+        <p>Free simulated delivery on all orders.</p>
+
+        ${cart.map((item,index) => {
+
+            const p = products[item.id];
+
+            return `
+
+                <div class="db-item">
+
+                    <img src="${p.image}"
+                        alt="${p.name}"
+                        onerror="this.style.visibility='hidden'">
+
+                    <div class="db-info">
+
+                        <h2>${p.name}</h2>
+
+                        <p>${money(price(item))} per item</p>
+
+                        <label>
+
+                            Finish
+
+                            <select onchange="
+                                DB.change(
+                                    ${index},
+                                    'c',
+                                    this.value
+                                )
+                            ">
+
+                                ${opts(p.colors,item.c)}
+
+                            </select>
+
+                        </label>
+
+                        <label>
+
+                            Configuration
+
+                            <select onchange="
+                                DB.change(
+                                    ${index},
+                                    'o',
+                                    this.value
+                                )
+                            ">
+
+                                ${opts(p.options,item.o)}
+
+                            </select>
+
+                        </label>
+
+                        <label>
+
+                            Quantity
+
+                            <select onchange="
+                                DB.change(
+                                    ${index},
+                                    'q',
+                                    Number(this.value)+1
+                                )
+                            ">
+
+                                ${opts(
+
+                                    Array.from(
+                                        {
+                                            length:Math.max(
+                                                10,item.q
+                                            )
+                                        },
+                                        (_,i) => i+1
+                                    ),
+
+                                    item.q-1
+
+                                )}
+
+                            </select>
+
+                        </label>
+
+                        <button class="db-remove"
+                            onclick="DB.remove(${index})">
+
+                            Remove
+
+                        </button>
+
+                    </div>
+
+                    <h2>
+
+                        ${money(price(item)*item.q)}
+
+                    </h2>
+
+                </div>
+
+            `;
+
+        }).join("")}
+
+        <div class="db-total">
+
+            <p>Subtotal: ${money(total())}</p>
+
+            <p>Shipping: FREE</p>
+
+            <h2>Total: ${money(total())}</h2>
+
+            <button class="db-btn"
+                onclick="DB.checkout()">
+
+                Check Out
+
+            </button>
+
+            <button class="db-btn"
+                onclick="DB.close()">
+
+                Continue Shopping
+
+            </button>
+
+        </div>
+
+    `);
+
+}
+
+/* UPDATE BAG */
+
+function change(index,key,value) {
+
+    const item = cart[index];
+
+    if(!item) return;
+
+    const n = Number(value);
+
+    const p = products[item.id];
+
+    if(!Number.isInteger(n)) return;
+
+    if(key === "c" && p.colors[n]) {
+
+        item.c = n;
+
+    } else if(key === "o" && p.options[n]) {
+
+        item.o = n;
+
+    } else if(key === "q" && n >= 1 && n <= 99) {
+
+        item.q = n;
+
+    } else {
+
+        return;
+
+    }
+
+    save();
+
+    bag();
+
+}
+
+function remove(index) {
+
+    cart.splice(index,1);
+
+    save();
+
+    bag();
+
+}
+
+/* PRODUCT INFORMATION */
+
+function learn(id) {
+
+    const p = products[id];
+
+    if(!p) return;
+
+    show(`
+
+        <h1>${p.name}</h1>
+
+        <div class="db-item">
+
+            <img src="${p.image}" alt="${p.name}">
+
+            <div class="db-info">
+
+                <h2>Discover more.</h2>
+
+                <p>Category: ${p.category}</p>
+
+                <p>
+                    Available colors:
+                    ${p.colors.join(", ")}
+                </p>
+
+                <p>
+                    Configurations:
+                    ${p.options.join(", ")}
+                </p>
+
+                <h2 style="margin-top:25px">
+
+                    From ${money(p.price)}
+
+                </h2>
+
+                <button class="db-btn"
+                    onclick="DB.add(${id})">
+
+                    Buy Now
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `);
+
+}
+
+/* SEARCH PRODUCTS */
+
+function searchCards(query="") {
+
+    const q = query.toLowerCase().trim();
+
+    const result = products.map((p,id) => {
+
+        if(!(p.name+" "+p.category)
+            .toLowerCase().includes(q)) {
+
+            return "";
+
+        }
+
+        return `
+
+            <div class="search-card">
+
+                <h2>${p.name}</h2>
+
+                <img src="${p.image}" alt="${p.name}">
+
+                <p>From ${money(p.price)}</p>
+
+                <button class="db-btn"
+                    onclick="DB.add(${id})">
+
+                    Buy
+
+                </button>
+
+                <button class="db-btn"
+                    onclick="DB.learn(${id})">
+
+                    Learn more
+
+                </button>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+    return result || "<p>No products found.</p>";
+
+}
+
+function search() {
+
+    show(`
+
+        <h1>Search.</h1>
+
+        <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search Mac, iPhone, AirPods..."
+            oninput="DB.filter(this.value)">
+
+        <div class="search-grid" id="searchResults">
+
+            ${searchCards()}
+
+        </div>
+
+    `);
+
+    document.getElementById("searchInput").focus();
+
+}
+
+function filter(query) {
+
+    document.getElementById("searchResults")
+        .innerHTML = searchCards(query);
+
+}
+
+/* CHECKOUT */
+
+function checkout() {
+
+    if(!cart.length) return;
+
+    show(`
+
+        <h1>Checkout.</h1>
+
+        <div class="db-item">
+
+            <div class="db-info">
+
+                <h2>Delivery information</h2>
+
+                <p>Demo Customer</p>
+
+                <p>123 Example Street</p>
+
+                <label>
+
+                    Delivery method
+
+                    <select id="dbDelivery">
+
+                        <option>Standard Delivery</option>
+
+                        <option>Store Pickup</option>
+
+                    </select>
+
+                </label>
+
+                <h2 style="margin-top:30px">
+
+                    Payment
+
+                </h2>
+
+                <p>
+                    This is a simulated payment.
+                    No real banking details are required.
+                </p>
+
+                <label>
+
+                    Test payment
+
+                    <select id="dbPayment">
+
+                        <option value="yes">
+
+                            Demo Payment — Approved
+
+                        </option>
+
+                        <option value="no">
+
+                            Demo Payment — Declined
+
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <h2 style="margin-top:30px">
+
+                    Total: ${money(total())}
+
+                </h2>
+
+                <button class="db-btn"
+                    onclick="DB.pay()">
+
+                    Simulate Payment
+
+                </button>
+
+                <button class="db-btn"
+                    onclick="DB.bag()">
+
+                    Back to Bag
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `);
+
+}
+
+/* PAYMENT */
+
+function pay() {
+
+    const payment = document.getElementById("dbPayment");
+
+    if(!payment || !cart.length) return;
+
+    if(payment.value === "no") {
+
+        show(`
+
+            <div class="db-success">
+
+                <h1>Payment Declined.</h1>
+
+                <p>This was a simulated payment failure.</p>
+
+                <button class="db-btn"
+                    onclick="DB.checkout()">
+
+                    Try Again
+
+                </button>
+
+            </div>
+
+        `);
+
+        return;
+
+    }
+
+    const order = {
+
+        id:"DEMO-"+Date.now(),
+
+        date:new Date().toLocaleDateString(),
+
+        total:total(),
+
+        delivery:document.getElementById("dbDelivery").value,
+
+        items:cart.map(item => ({
+
+            name:products[item.id].name,
+
+            image:products[item.id].image,
+
+            color:products[item.id].colors[item.c],
+
+            option:products[item.id].options[item.o],
+
+            quantity:item.q
+
+        }))
+
+    };
+
+    orderHistory.unshift(order);
+
+    cart = [];
+
+    save();
+
+    confirmation(order);
+
+}
+
+/* ORDER CONFIRMED */
+
+function confirmation(order) {
+
+    show(`
+
+        <div class="db-success">
+
+            <div class="db-check">✓</div>
+
+            <h1>Order Confirmed!</h1>
+
+            <p>Thank you for your demo purchase.</p>
+
+            <p style="margin:20px 0">
+
+                Order number: ${safe(order.id)}
+
+            </p>
+
+            ${order.items.map(item => `
+
+                <div class="db-item">
+
+                    <img src="${safe(item.image)}"
+                        alt="${safe(item.name)}">
+
+                    <div class="db-info">
+
+                        <h2>${safe(item.name)}</h2>
+
+                        <p>Color: ${safe(item.color)}</p>
+
+                        <p>
+                            Configuration:
+                            ${safe(item.option)}
+                        </p>
+
+                        <p>
+                            Quantity: ${safe(item.quantity)}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            `).join("")}
+
+            <h2>Total: ${money(order.total)}</h2>
+
+            <p>Delivery: ${safe(order.delivery)}</p>
+
+            <p>No real money has been charged.</p>
+
+            <button class="db-btn"
+                onclick="DB.orders()">
+
+                View Orders
+
+            </button>
+
+            <button class="db-btn"
+                onclick="DB.close()">
+
+                Continue Shopping
+
+            </button>
+
+        </div>
+
+    `);
+
+}
+
+/* ORDER HISTORY */
+
+function orders() {
+
+    show(`
+
+        <h1>Your Orders.</h1>
+
+        ${orderHistory.length
+
+            ? orderHistory.map((order,index) => `
+
+                <div class="db-item">
+
+                    <div class="db-info">
+
+                        <h2>${safe(order.id)}</h2>
+
+                        <p>Date: ${safe(order.date)}</p>
+
+                        <p>Status: Confirmed</p>
+
+                        <p>Total: ${money(order.total)}</p>
+
+                        <button class="db-btn"
+                            onclick="DB.viewOrder(${index})">
+
+                            View Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `).join("")
+
+            : "<p>No orders yet.</p>"
+
+        }
+
+    `);
+
+}
+
+function viewOrder(index) {
+
+    if(orderHistory[index]) {
+
+        confirmation(orderHistory[index]);
+
+    }
+
+}
+
+/* SUPPORT */
+
+function support() {
+
+    show(`
+
+        <h1>How can we help you?</h1>
+
+        <div class="db-item">
+
+            <div class="db-info">
+
+                <h2>Product Support</h2>
+
+                <p>Explore all available products.</p>
+
+                <button class="db-btn"
+                    onclick="DB.search()">
+
+                    Find Products
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="db-item">
+
+            <div class="db-info">
+
+                <h2>Order Support</h2>
+
+                <button class="db-btn"
+                    onclick="DB.orders()">
+
+                    Track Your Order
+
+                </button>
+
+                <button class="db-btn"
+                    onclick="DB.bag()">
+
+                    Manage Shopping Bag
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="db-item">
+
+            <div class="db-info">
+
+                <h2>Frequently Asked Questions</h2>
+
+                <details>
+
+                    <summary>How do I buy a product?</summary>
+
+                    <p>
+                        Click Buy, choose your configuration
+                        and proceed to checkout.
+                    </p>
+
+                </details>
+
+                <br>
+
+                <details>
+
+                    <summary>Are payments real?</summary>
+
+                    <p>All payments are simulated.</p>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    `);
+
+}
+
+/* CARD */
+
+function card() {
+
+    show(`
+
+        <h1>Card.</h1>
+
+        <div class="db-item">
+
+            <img
+                src="yyAea6ck4FmeHKWimCk2SN-960-80.jpg"
+                alt="Card">
+
+            <div class="db-info">
+
+                <h2>Discover the Card concept.</h2>
+
+                <p>Educational demonstration only.</p>
+
+                <p>No real credit applications.</p>
+
+                <button class="db-btn"
+                    onclick="DB.search()">
+
+                    Explore Store
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `);
+
+}
+
+/* ENTERTAINMENT */
+
+function entertainment() {
+
+    const movies = [
+
+        ["Bad Monkey","bad monkey.jpg"],
+
+        ["Stick","stick.jpg"],
+
+        ["F1","F1.jpg"],
+
+        ["Entertainment","kym.jpg"],
+
+        ["Power","power.jpg"],
+
+        ["NFL","nfl.webp"],
+
+        ["Entertainment","man.jpg"],
+
+        ["Football","fc.jpg"],
+
+        ["Sports","nike.jpg"]
+
+    ];
+
+    show(`
+
+        <h1>Endless entertainment.</h1>
+
+        <p style="margin-bottom:25px">
+
+            Entertainment previews.
+            Streaming is not available in this demo.
+
+        </p>
+
+        <div class="search-grid">
+
+            ${movies.map(movie => `
+
+                <div class="search-card">
+
+                    <img src="${movie[1]}" alt="${movie[0]}">
+
+                    <h2>${movie[0]}</h2>
+
+                </div>
+
+            `).join("")}
+
+        </div>
+
+    `);
+
+}
+
+save();
+
+return {
+
+    add,
+
+    bag,
+
+    close,
+
+    change,
+
+    remove,
+
+    learn,
+
+    search,
+
+    filter,
+
+    checkout,
+
+    pay,
+
+    orders,
+
+    viewOrder,
+
+    support,
+
+    card,
+
+    entertainment
+
+};
+
+})();
+
+/* CLOSE WITH ESCAPE */
+
+document.addEventListener("keydown",event => {
+
+    if(event.key === "Escape") {
+
+        DB.close();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
